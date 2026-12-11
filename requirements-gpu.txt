@@ -1,0 +1,14 @@
+# GPU 依赖（不含 PyTorch）。
+# 先安装与本机 CUDA 匹配的 PyTorch，例如 RTX 50 系（Blackwell, sm_120）：
+#   pip install torch --index-url https://download.pytorch.org/whl/cu130
+# 再执行：
+#   pip install -r requirements-gpu.txt
+numpy==1.26.4
+gym==0.17.2
+gym-super-mario-bros==7.3.0
+nes-py==8.1.1
+pyglet==1.5.0
+matplotlib==3.10.8
+pillow==13.0.0
+imageio==2.37.0
+imageio-ffmpeg==0.6.0

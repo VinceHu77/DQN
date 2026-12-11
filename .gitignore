@@ -1,0 +1,48 @@
+# ========== Python ==========
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ========== 虚拟环境 / conda ==========
+.venv/
+.venv312/
+venv/
+env/
+ENV/
+.conda/
+.conda_pkgs/
+
+# ========== 缓存 / 临时文件 ==========
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.tmp/
+*.tmp
+
+# ========== 操作系统 / 编辑器 ==========
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# ========== 大体积生成物 ==========
+# 模型权重、视频、提交压缩包默认不入库
+*.chkpt
+*.pt
+*.pth
+*.mp4
+*.zip
+
+# main.py 默认输出目录（每次训练都会新建时间戳目录）
+checkpoints/
+
+runs/
