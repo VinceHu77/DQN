@@ -22,37 +22,27 @@ def parse_args(default_seed=None):
     )
     parser.add_argument("--level", default="SuperMarioBros-1-1-v0")
     parser.add_argument("--episodes", type=int, default=400, help="最多训练的回合数")
-    parser.add_argument("--max-steps", type=int, default=0,
-                        help="环境交互步数上限，0 表示不限制")
+    parser.add_argument("--max-steps", type=int, default=0, help="环境交互步数上限，0 表示不限制")
     parser.add_argument("--save-dir", type=Path, default=None)
-    parser.add_argument("--resume", type=Path, default=None,
-                        help="从已有 checkpoint 继续训练（模型/优化器/步数/epsilon）")
-    parser.add_argument("--gpu", type=int, default=0,
-                        help="CUDA 卡号；无 CUDA 时自动使用 CPU")
+    parser.add_argument("--resume", type=Path, default=None, help="从已有 checkpoint 继续训练（模型/优化器/步数/epsilon）")
+    parser.add_argument("--gpu", type=int, default=0, help="CUDA 卡号；无 CUDA 时自动使用 CPU")
     parser.add_argument("--seed", type=int, default=default_seed, help="实验随机种子")
 
     # 与原始 DQN 教程一致的默认超参数；显式暴露以便复现和调参。
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--gamma", type=float, default=0.9)
     parser.add_argument("--lr", type=float, default=0.00025)
-    parser.add_argument("--burnin", type=int, default=10000,
-                        help="开始学习前先填充的经验数量")
+    parser.add_argument("--burnin", type=int, default=10000, help="开始学习前先填充的经验数量")
     parser.add_argument("--learn-every", type=int, default=3)
-    parser.add_argument("--sync-every", type=int, default=10000,
-                        help="目标网络同步间隔（环境步）")
-    parser.add_argument("--epsilon-decay", type=float, default=0.99999975,
-                        help="每步 epsilon 的乘性衰减系数")
+    parser.add_argument("--sync-every", type=int, default=10000, help="目标网络同步间隔（环境步）")
+    parser.add_argument("--epsilon-decay", type=float, default=0.99999975, help="每步 epsilon 的乘性衰减系数")
     parser.add_argument("--epsilon-min", type=float, default=0.1)
-    parser.add_argument("--memory-size", type=int, default=100000,
-                        help="经验回放池容量")
-    parser.add_argument("--save-every", type=int, default=500000,
-                        help="周期性 checkpoint 间隔（环境步）")
-    parser.add_argument("--double-dqn", action="store_true",
-                        help="使用 Double DQN 目标，缓解 Q 值过估计")
+    parser.add_argument("--memory-size", type=int, default=100000, help="经验回放池容量")
+    parser.add_argument("--save-every", type=int, default=500000, help="周期性 checkpoint 间隔（环境步）")
+    parser.add_argument("--double-dqn", action="store_true", help="使用 Double DQN 目标，缓解 Q 值过估计")
 
     # 评估：默认关闭，保持与课程模板一致的输出。
-    parser.add_argument("--eval-every", type=int, default=0,
-                        help="每多少个训练回合做一次贪心评估，0 表示关闭")
+    parser.add_argument("--eval-every", type=int, default=0, help="每多少个训练回合做一次贪心评估，0 表示关闭")
     parser.add_argument("--eval-episodes", type=int, default=1)
     parser.add_argument("--eval-seed", type=int, default=1000)
 
